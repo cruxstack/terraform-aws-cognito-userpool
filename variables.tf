@@ -8,7 +8,7 @@ variable "domain" {
     managed_login_version = optional(number)
   })
   description = <<-EOF
-    Configuration domain to assign userpool. Set `managed_login_version` to `2` for managed login or `1` for the classic
+    Domain to assign to the userpool. Set `managed_login_version` to `2` for managed login or `1` for the classic
     hosted UI. Managed login requires the `ESSENTIALS` or `PLUS` userpool tier.
   EOF
   default     = {}
@@ -24,7 +24,7 @@ variable "email_config" {
     verification_message   = optional(string, "Your verification code is `{####}`")
     verification_subject   = optional(string, "Your verification code")
   })
-  description = "Configuration email from the userpool."
+  description = "Email configuration of the userpool."
   default     = {}
 }
 
@@ -35,7 +35,7 @@ variable "admin_create_user_config" {
     email_subject                = optional(string, "Your Invitation Information")
     sms_message                  = optional(string, "Your username is {username} and temporary password is `{####}`")
   })
-  description = "The configuration for AdminCreateUser requests"
+  description = "The configuration for AdminCreateUser requests."
   default     = {}
 }
 
@@ -108,7 +108,7 @@ variable "lambda_config" {
       lambda_version = optional(string, "V1_0")
     }), {})
   })
-  description = "Configuration any AWS Lambda triggers associated with the userpool."
+  description = "Configuration of any AWS Lambda triggers associated with the userpool."
   default     = {}
 
   validation {
@@ -145,7 +145,7 @@ variable "password_policy" {
 
 variable "recovery_mechanisms" {
   type        = list(string)
-  description = "List of account reecovery options."
+  description = "List of account recovery options."
   default     = []
 
   validation {
@@ -162,7 +162,7 @@ variable "sms_config" {
     authentication_message = optional(string, "Your code is {####}")
     verification_message   = optional(string, "Your code is {####}")
   })
-  description = "Configuration for SMS"
+  description = "Configuration for SMS."
   default     = {}
 }
 
@@ -211,7 +211,7 @@ variable "username_config" {
     case_sensitive = optional(bool, true)
   })
   description = <<-EOF
-    Configuration for sername. Setting `case_sensitive` specifies whether username case sensitivity will be applied for
+    Configuration for usernames. Setting `case_sensitive` specifies whether username case sensitivity will be applied for
     all users in the userpool through Cognito APIs.
   EOF
   default     = {}
@@ -221,7 +221,7 @@ variable "userpool_add_ons" {
   type = object({
     advanced_security_mode = optional(string, "off")
   })
-  description = "Configuration block for userpool add-ons to enable userpool advanced security mode features"
+  description = "Configuration block for userpool add-ons to enable userpool advanced security mode features."
   default     = {}
 }
 
