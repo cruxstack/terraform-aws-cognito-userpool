@@ -112,8 +112,8 @@ variable "lambda_config" {
   default     = {}
 
   validation {
-    condition     = !(coalesce(var.lambda_config.kms_key_id, "__UNSET__") == "__UNSET__" && (coalesce(var.lambda_config.custom_sms_sender.lambda_arn, "__UNSET__") != "__UNSET__" || coalesce(var.lambda_config.custom_sms_sender.lambda_arn, "__UNSET__") != "__UNSET__"))
-    error_message = "The `kms_key_id` must be set when using configuring either `custom_sms_sender` or `custom_email_sender` triggers."
+    condition     = !(coalesce(var.lambda_config.kms_key_id, "__UNSET__") == "__UNSET__" && (coalesce(var.lambda_config.custom_sms_sender.lambda_arn, "__UNSET__") != "__UNSET__" || coalesce(var.lambda_config.custom_email_sender.lambda_arn, "__UNSET__") != "__UNSET__"))
+    error_message = "The `kms_key_id` must be set when configuring either `custom_sms_sender` or `custom_email_sender` triggers."
   }
 }
 

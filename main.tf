@@ -134,10 +134,26 @@ resource "aws_cognito_user_pool" "this" {
 
     content {
       name                     = schema.key
-      attribute_data_type      = schema.value
-      developer_only_attribute = schema.value
-      mutable                  = schema.value
-      required                 = schema.value
+      attribute_data_type      = schema.value.attribute_data_type
+      developer_only_attribute = schema.value.developer_only_attribute
+      mutable                  = schema.value.mutable
+      required                 = schema.value.required
+
+      dynamic "number_attribute_constraints" {
+        for_each = schema.value.number_attribute_constraints == null ? [] : [schema.value.number_attribute_constraints]
+        content {
+          max_value = number_attribute_constraints.value.max_value
+          min_value = number_attribute_constraints.value.min_value
+        }
+      }
+
+      dynamic "string_attribute_constraints" {
+        for_each = schema.value.string_attribute_constraints == null ? [] : [schema.value.string_attribute_constraints]
+        content {
+          max_length = string_attribute_constraints.value.max_length
+          min_length = string_attribute_constraints.value.min_length
+        }
+      }
     }
   }
 
